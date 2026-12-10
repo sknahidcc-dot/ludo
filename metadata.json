@@ -1,0 +1,6 @@
+{
+  "name": "Pure Ludo",
+  "description": "A fair, 100% luck-based Ludo board game using cryptographically unbiased dice rolls with zero rigged mechanics.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
