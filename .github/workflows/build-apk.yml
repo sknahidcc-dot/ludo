@@ -58,6 +58,15 @@ jobs:
       - name: Run unit & Robolectric tests
         run: gradle testDebugUnitTest --no-daemon
 
+      - name: Print test failure details
+        if: failure()
+        shell: bash
+        run: |
+          for f in app/build/test-results/testDebugUnitTest/*.xml; do
+            echo "=== $f ==="
+            cat "$f"
+          done
+
       - name: Build release APK
         run: gradle assembleRelease --no-daemon
 

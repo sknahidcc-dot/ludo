@@ -250,8 +250,6 @@ fun PureLudoScreen(
             }
           }
 
-          Spacer(modifier = Modifier.weight(0.35f))
-
           // Top Corner Dice Pods: RED (left) & GREEN (right) directly above their yards
           Row(
             modifier = Modifier
@@ -282,17 +280,19 @@ fun PureLudoScreen(
             )
           }
 
-          // Center Full-Width Classic Ludo Board
-          Box(
+          // Center Full-Width Classic Ludo Board (scales cleanly within remaining height)
+          BoxWithConstraints(
             modifier = Modifier
+              .weight(1f)
               .fillMaxWidth()
               .padding(vertical = 4.dp),
             contentAlignment = Alignment.Center,
           ) {
+            val boardSide = minOf(maxWidth, maxHeight, 540.dp)
             LudoBoard(
               gameState = gameState,
               onTokenClick = viewModel::selectToken,
-              modifier = Modifier.fillMaxWidth(),
+              modifier = Modifier.size(boardSide),
             )
           }
 
@@ -325,8 +325,6 @@ fun PureLudoScreen(
               modifier = Modifier.weight(1f),
             )
           }
-
-          Spacer(modifier = Modifier.weight(0.65f))
 
           // Bottom dock: circular gold Menu/Setup button on left + turn status pill
           Row(
