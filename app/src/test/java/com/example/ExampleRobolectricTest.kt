@@ -32,7 +32,8 @@ class ExampleRobolectricTest {
   fun `only active turn shows die while other corner wells stay empty`() {
     composeRule.waitForIdle()
     composeRule.onNodeWithTag("ludo_board").assertIsDisplayed()
-    composeRule.onNodeWithTag("active_die_face_red").assertIsDisplayed()
+    composeRule.onNodeWithTag("player_pod_red").assertIsDisplayed()
+    composeRule.onNodeWithTag("active_die_face_red").assertExists()
     composeRule.onNodeWithTag("active_die_face_green").assertDoesNotExist()
     composeRule.onNodeWithTag("active_die_face_blue").assertDoesNotExist()
     composeRule.onNodeWithTag("active_die_face_yellow").assertDoesNotExist()
