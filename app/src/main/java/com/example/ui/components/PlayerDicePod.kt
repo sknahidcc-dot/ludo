@@ -220,10 +220,10 @@ fun PlayerDicePod(
             face = diceFace,
             accentColor = palette.main,
             canTap = canTapToRoll,
+            rollScale = rollScale,
+            rollRotation = rollRotation,
             modifier = Modifier
-              .fillMaxSize()
-              .scale(rollScale)
-              .rotate(rollRotation)
+              .size(40.dp)
               .testTag("active_die_face_${color.name.lowercase()}"),
           )
         }
@@ -271,6 +271,8 @@ private fun PodDieFace(
   face: Int,
   accentColor: Color,
   canTap: Boolean,
+  rollScale: Float,
+  rollRotation: Float,
   modifier: Modifier = Modifier,
 ) {
   Box(
@@ -282,7 +284,12 @@ private fun PodDieFace(
         }
       },
   ) {
-    Canvas(modifier = Modifier.fillMaxSize()) {
+    Canvas(
+      modifier = Modifier
+        .fillMaxSize()
+        .scale(rollScale)
+        .rotate(rollRotation),
+    ) {
       val corner = CornerRadius(8.dp.toPx(), 8.dp.toPx())
       drawRoundRect(
         brush = Brush.verticalGradient(
